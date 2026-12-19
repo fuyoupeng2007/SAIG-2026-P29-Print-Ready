@@ -18,7 +18,7 @@ def render(raw):
             tw,th=map(float,(box.width,box.height))
             if page.get_rotation()%180:tw,th=th,tw
             if not 0<tw<=w+.05 or not 0<th<=h+.05:tw,th=w,h
-            scale=min(340/72,math.sqrt(24000000/(w*h)))
+            scale=min(340/72,math.sqrt(12000000/(w*h)))
             bitmap=page.render(scale=scale)
             im=bitmap.to_pil().convert('RGB')
             label=''
@@ -35,24 +35,35 @@ def render(raw):
             return dict(label=label,w=round(tw*25.4/72,2),h=round(th*25.4/72,2),src='data:image/jpeg;base64,'+base64.b64encode(buf.getvalue()).decode())
         finally:doc.close()
 
-class Handler(BaseHTTPRequestHandler):
- def do_GET(self):
-  path=self.path.split('?')[0]
-  if path not in ('/','/29','/ocr.js'):return self.send_error(404)
-  js=path=='/ocr.js'
-  self.respond(Path('ocr.js' if js else 'index.html').read_bytes(),'application/javascript' if js else 'text/html; charset=utf-8')
- def respond(self,data,mime):
-  self.send_response(200)
-  self.send_header('Content-Type',mime)
-  self.send_header('Content-Length',str(len(data)))
-  self.end_headers()
-  self.wfile.write(data)
- def do_POST(self):
-  if self.path!='/api/pdf' or self.headers.get('Origin') not in (None,'http://127.0.0.1:18229'):return self.send_error(403)
-  try:
-   n=int(self.headers.get('Content-Length','0'))
-   if not 0<n<=31457280:return self.send_error(413)
-   result=render(self.rfile.read(n))
-  except Exception:result={'error':'无法解析此 PDF'}
-  self.respond(json.dumps(result).encode(),'application/json')
-if __name__=='__main__':ThreadingHTTPServer(('127.0.0.1',18229),Handler).serve_forever()
+
+from fastapi import FastAPI,Request,HTTPException
+from fastapi.responses import FileResponse,Response
+import subprocess,sys,asyncio
+app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
+@app.get("/health")
+def health():return {"ok":True}
+@app.get("/")
+@app.get("/29")
+def home():return FileResponse("index.html")
+@app.get("/ocr.js")
+def ocr():return FileResponse("ocr.js")
+gate=asyncio.Lock()
+@app.post("/api/pdf")
+async def convert(request:Request):
+ if request.headers.get("origin") not in (None,"https://p29.fuyoupeng.net","https://fuyoupeng-p29.onrender.com","http://127.0.0.1:18229"):raise HTTPException(403)
+ n=request.headers.get("content-length","")
+ if not n.isdecimal() or len(n)>8 or not 0<int(n)<=12000000 or request.headers.get("transfer-encoding"):raise HTTPException(413)
+ if gate.locked():return {"error":"服务忙，请稍后再试"}
+ async with gate:
+  raw=await request.body()
+  if raw.startswith(b"%PDF-"):
+   try:
+    result=await asyncio.to_thread(subprocess.run,[sys.executable,"server.py"],input=raw,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=15,check=True)
+    return Response(result.stdout,media_type="application/json")
+   except subprocess.SubprocessError:pass
+  return {"error":"无法解析此 PDF"}
+if __name__=="__main__":
+ if sys.platform=="linux":
+  import resource
+  resource.setrlimit(resource.RLIMIT_AS,(390000000,390000000))
+ print(json.dumps(render(sys.stdin.buffer.read())))
