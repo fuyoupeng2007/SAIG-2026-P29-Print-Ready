@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142f30"><title>蜂鸟 · {{title}}</title>
+<style>
+:root,:root[data-theme="light"]{color-scheme:light;--bg:#f1f4ef;--surface:#fff;--text:#193533;--muted:#536d67;--line:#dae4dd;--input-border:#ccdad4;--header-bg:#153434;--notice-bg:#e1f4e9;--notice-fg:#115945;--warn-bg:#fff0d9;--warn-fg:#914515;--soft-bg:#ebf1ef;--soft-fg:#44655c}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1717;--surface:#142525;--text:#e3f0ec;--muted:#99b5ae;--line:#264040;--input-border:#315252;--header-bg:#081111;--notice-bg:#11362c;--notice-fg:#78e5c5;--warn-bg:#3c2712;--warn-fg:#ffce96;--soft-bg:#1d3333;--soft-fg:#b6d4cc}
+*{box-sizing:border-box}html,body{overflow-x:hidden;margin:0;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:var(--text);background:var(--bg)}main,header>div{width:min(1180px,94%);margin:auto}
+header{background:var(--header-bg);color:white}header>div,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header>div{padding:13px 0}header strong{font-size:18px;letter-spacing:1px}header b,.pill{background:#d4f779;color:#163b31;padding:4px 10px;border-radius:8px}header small{color:#d5e6e0}.saig-m-btn{margin-left:auto;min-height:34px;padding:4px 10px;font-size:12.5px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:8px}
+main{padding:19px 0 65px}.between{justify-content:space-between}.row>*{min-width:0}button,.btn,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;background:var(--surface);border:1px solid var(--input-border);color:var(--text);padding:9px 14px;font:600 14px/1.4 inherit;font-family:inherit;font-size:14px;font-weight:600;border-radius:11px;text-decoration:none;transition:background .2s}
+button:disabled,.disabled{opacity:.5;pointer-events:none}.primary,.selected{background:#0b6655;color:white;border-color:#0b6655}.bright{background:#d4f779;color:#143b30;border:0}
+button:hover,a:hover,.btn:hover{box-shadow:inset 0 0 0 1px #669f8d}input,select,textarea{font:inherit;display:block;width:100%;min-width:0;border:1px solid var(--input-border);border-radius:10px;padding:10px;background:var(--surface);color:var(--text)}label{display:block;font-size:14px;font-weight:600}label input,label select{font-size:16px;font-weight:400;margin:5px 0}
+h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.3}h2{font-size:18px}h3{font-size:16px}small,.sub{font-size:13px;color:var(--muted)}section,article,details{background:var(--surface);padding:18px;border:1px solid var(--line);border-radius:17px;min-width:0}details summary{font-weight:bold;cursor:pointer}.stack{display:grid;gap:13px;min-width:0}details>div{margin-top:14px}nav{gap:7px}nav button{border-radius:24px;min-height:40px;padding:8px 13px}img,canvas{max-width:100%;display:block}img{border-radius:10px}#msg,.notice,.warn{background:var(--notice-bg);color:var(--notice-fg);border-radius:10px;padding:12px;overflow-wrap:anywhere}#msg{position:sticky;z-index:9;top:5px;margin-bottom:12px;box-shadow:0 3px 12px #10281f17}#msg:empty,[hidden]{display:none!important}.warn,#msg.bad{background:var(--warn-bg);color:var(--warn-fg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grow{flex:1}.pill{font-size:12px;font-weight:600;white-space:nowrap}.soft{background:var(--soft-bg);color:var(--soft-fg)}dialog{border:1px solid var(--line);border-radius:20px;max-width:min(94%,680px);width:100%;padding:18px;background:var(--surface);color:var(--text)}dialog::backdrop{background:#091f23bc}dialog img{margin:auto;max-height:72vh}p{overflow-wrap:anywhere}button,.btn,input{touch-action:manipulation}
+@media(max-width:620px){header>div,main{width:calc(100% - 28px)}header strong{font-size:16px}header small{font-size:11px}header>div{gap:8px}main{padding-top:13px}section,article,details{padding:14px}h1{font-size:21px}nav{flex-wrap:nowrap;overflow:auto}nav button{white-space:nowrap;padding:8px 11px}.stack{gap:11px}}
+</style></head><body><header><div><b>蜂鸟 / {{n}}</b><strong>{{title}}</strong><small id=net>{{note}}</small><button type="button" id="saig-m-theme" class="saig-m-btn" onclick="(function(){var d=document.documentElement,t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('saig-theme',t)}catch(e){}this.textContent=t==='dark'?'浅色':'深色'}).call(this)">深色</button></div></header>
+<main><div id=msg role=status></div>{{body}}</main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+try{var _st=localStorage.getItem('saig-theme');if(_st==='dark'||_st==='light'){document.documentElement.setAttribute('data-theme',_st);$('saig-m-theme').textContent=_st==='dark'?'浅色':'深色'}}catch(e){}
+let timer
+function tell(msg,bad=false){clearTimeout(timer);$('msg').className=bad?'bad':'';$('msg').textContent=msg;if(!bad)timer=setTimeout(()=>$('msg').textContent='',5000)}
+onunhandledrejection=e=>tell(e.reason.message||String(e.reason),true)
+onerror=m=>tell(m,true)
+function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+async function bitmap(src){let im=new Image;im.src=src;await im.decode();return im}
+function dataURL(file){return new Promise((ok,no)=>{let f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(file)})}
+function save(name,content,type='application/octet-stream'){
+ if(window.Hive){Hive.saveCSV(name,content);return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function csv(name,rows){save(name,'\ufeff'+rows.map(r=>r.map(v=>'"'+(/^\s*[=+@-]/.test(v)?"'":'')+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv')}
+let worker
+async function words(im){
+ if(!worker)worker=new Worker('/ocr.js')
+ const b=await createImageBitmap(im)
+ return new Promise((ok,no)=>{
+  function fail(){worker.terminate();worker=null;no(Error('本机文字识别暂时不可用'))}
+  const timeout=setTimeout(fail,45000)
+  worker.onerror=()=>{clearTimeout(timeout);fail()}
+  worker.onmessage=e=>{clearTimeout(timeout);if(e.data.error)fail();else ok(e.data.lines.map(l=>l.txt).join(' '))}
+  worker.postMessage(b,[b])
+ })
+}
+{{script}}
+</script></body></html>

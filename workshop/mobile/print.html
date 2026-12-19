@@ -1,0 +1,144 @@
+<style>
+body{background:#eef2ef;font-size:14px;font-variant-numeric:tabular-nums}
+header>div,main{width:min(96%,1520px)}header>div{padding:12px 0}header small{color:#b4d6c8}
+main{padding:15px 0 32px}section,details{border-radius:14px;padding:16px}
+.bar29{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar29 h1{font-size:23px;margin-right:auto}.bar29>*{min-width:0}
+.bar29 button,.bar29 .btn,#table,.smallbtn{min-height:38px;padding:8px 13px;font-size:13px}
+#work{display:grid;grid-template-columns:minmax(305px,.95fr) minmax(385px,1.58fr) minmax(290px,.93fr);gap:14px;align-items:start}
+#left,#center,#specs{gap:13px;align-content:start}
+#left{padding:15px 12px}#left>div:not(#queue){padding:0 3px}
+button,.btn{border-radius:9px}button:hover,.btn:hover{background:#f0f7f3}button.primary:hover,.btn.primary:hover{background:#095143}
+#statusTabs,#viewTabs{display:flex;gap:3px;border-radius:10px;background:#eef3f0;padding:4px!important}
+#statusTabs button,#viewTabs button{flex:1;white-space:nowrap;min-height:32px;padding:5px 7px;background:none;border:0;color:#5d726c;font-weight:500;font-size:13px}
+#statusTabs .on,#viewTabs .on{background:white;box-shadow:0 1px 4px #17352b1c;color:#084f40;font-weight:700}
+#queue{display:flex;flex-direction:column;gap:6px;max-height:clamp(308px,calc(100vh - 438px),630px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bdd1c7 transparent;min-width:0}
+#queue .job{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:11px;min-height:85px;width:100%;padding:10px;border:1px solid #e5ebe6;border-radius:11px;background:white;font-weight:400}
+#queue .job.current{background:#e8f6ef;border-color:#24725e;box-shadow:inset 3px 0 #16705a}
+#queue .thumb{background:#eef1ed;border:1px solid #122f3210;display:grid;place-items:center;border-radius:7px;width:55px;height:62px;flex-shrink:0}#queue img{width:50px;height:56px;object-fit:contain;border-radius:0}
+.job .txt{display:grid;flex:1;min-width:0;gap:2px}.txt .row{gap:4px}.job b{font-size:14px;color:#193933;font-weight:700}.txt small,.txt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txt small{font-size:12px}
+.state{font-size:11px;font-weight:600;background:#e0f2e7;padding:2px 7px;border-radius:5px;white-space:nowrap;color:#126149}.state.wait{background:#fff0d5;color:#87510b}.state.fail{background:#fbe7e3;color:#a53c26}.job.current .state:not(.wait,.fail){background:#fff}
+#query,#family{font-size:13px;padding:8px;margin:0;height:38px}#family{width:42%}#query{flex:1}
+#left .row{flex-wrap:nowrap;gap:7px}#left .smallbtn{border:0;background:#edf3ef;color:#225c4e;font-size:13px;padding:7px 10px}#left .smallbtn:hover{background:#d5eadf}
+#missing{padding:10px!important;border-radius:8px;background:#fff5df;color:#7e4a14;overflow-wrap:anywhere;max-height:108px;overflow:auto;font-size:12px}
+#stage{min-height:285px;height:clamp(300px,41vh,530px);display:grid;place-items:center;padding:16px;border-radius:10px;background-color:#e1e8e4;background-image:radial-gradient(#97b3a680 .7px,transparent .7px);background-size:13px 13px;cursor:zoom-in;overflow:hidden;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#stage canvas{max-width:100%;max-height:100%;box-shadow:0 3px 10px #12393027}
+#provenance,#check,.notice,.warn{font-size:13px;padding:10px 12px}#info b{font-size:17px;overflow-wrap:anywhere}#info p{margin-top:4px;color:#4c645f}#info strong{color:#0d6955}
+.legend{font-size:12px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#49645c}.legend span:before{display:inline-block;width:20px;content:'';border-top:2px solid black;vertical-align:middle;margin-right:5px}.legend .bleed:before{border-color:#008aaa}.legend .trim:before{border-top:2px dashed #e91870}
+#agent{background:#143c38;color:white;display:flex;align-items:center;gap:13px;border-radius:12px;padding:12px 16px}#agent>b{color:#daf98a;font-size:15px;white-space:nowrap}#agent span{flex:1;font-size:13px}#agent button{font-size:13px;min-height:31px;padding:6px 10px;background:#ffffff14;color:white;border:1px solid #ffffff55}
+#specs label{font-size:13px}#specs input,#specs select{font-size:14px;padding:8px 9px;margin-bottom:0}#specs details{padding:10px 12px;font-size:13px}
+#source{max-height:135px;overflow:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#intro{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding:0;overflow:hidden;background:#fffefa}
+#gallery{display:grid;place-items:center;min-width:0;background:linear-gradient(124deg,#eeeae0 0%,#e4e1d9 53%,#d2d2ce 100%);padding:clamp(30px,4.5vh,56px) 24px;position:relative;isolation:isolate}
+#gallery:before{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#fff5,transparent 32%,#666a750c 34%,transparent 41%,#fff2 53%,#fff1 67%,#30323c0b 69%);z-index:-1}
+#viewArt{appearance:none;height:clamp(350px,calc(100vh - 402px),590px);aspect-ratio:105/148;max-width:100%;padding:0;display:block;position:relative;overflow:hidden;border:0;border-radius:0;background:#faf5e9;box-shadow:1px 2px 3px #312b2647,6px 12px 20px #342e2529,12px 24px 42px #44403920;cursor:zoom-in}
+#intro #art{width:105.715%;height:auto;max-width:none;position:absolute;top:-2.027%;left:-2.857%;border-radius:0}
+#copy29{align-self:center;justify-self:center;width:min(81%,480px);padding:38px 0;color:#122c51}
+#copy29 .edition{display:flex;align-items:center;gap:13px;font-size:13px;letter-spacing:2px;color:#48596d}
+.edition:before{content:"";width:12px;height:12px;border-radius:100%;background:#cf3a20}
+#copy29 h2{font:900 clamp(38px,4.45vw,69px)/1.25 'Source Han Serif SC','Noto Serif SC',SimSun,serif;letter-spacing:.09em;margin:12px 0 10px}
+#copy29 .art-spec{font:500 15px/1.7 'Microsoft YaHei',sans-serif;color:#35475a}
+#copy29 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+#copy29 button{min-height:44px;padding:10px 18px}
+#copy29 #featureLoad{background:#133765;border-color:#133765;color:white;gap:20px}
+#copy29 #featureLoad:hover{background:#0e2443}
+#copy29 #downloadArt{background:transparent;color:#123562;border-color:#bbc6cb}
+#copy29 #downloadArt:hover{background:#eef3f7}
+#drop29{display:block;margin-top:30px;border-top:1px solid #dddcd3;padding-top:21px;cursor:pointer}
+#drop29 b{font-weight:600;font-size:15px;color:#163a38}
+#drop29 span{display:block;font-size:13px;font-weight:400;color:#52645f;margin-top:5px}
+#drop29:hover b{text-decoration:underline}
+#artDialog{width:auto;padding:0;border-radius:0;overflow:hidden;cursor:zoom-out;background:#faf5e9}
+#artDialog img{max-height:92vh;max-width:92vw;border-radius:0}
+#outName{font-size:13px;color:#42635c;overflow-wrap:anywhere}
+#featureFiles{border:0;min-height:28px;font-size:13px;padding:4px 8px}
+@media(max-width:930px){#intro{grid-template-columns:47% 53%}#copy29{width:85%}#copy29 button{padding:8px 12px}#viewArt{height:auto;width:95%;max-width:350px}}
+@media(max-width:700px){#intro{grid-template-columns:minmax(0,1fr)}#copy29{padding:20px 0;width:89%}#gallery{padding:24px}#viewArt{width:min(65%,235px)}#copy29 h2{margin:7px 0;font-size:34px}#copy29 .actions{margin:16px 0 0;gap:8px}#copy29 .art-spec{font-size:13px}#copy29 button{font-size:13px;min-height:40px;padding:8px 10px}#copy29 #featureLoad{gap:10px}#drop29{margin-top:18px;padding-top:14px}}
+
+#presetRows{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #e8eee9}
+#large{width:min(94%,1300px);max-width:94%;max-height:94vh;background:#e3ebe7}#large canvas{margin:12px auto;max-width:100%;height:auto}#large .row{position:sticky;top:0;padding:8px 12px;background:white;border-radius:10px}#large button{min-height:34px}
+#msg{position:fixed;top:10px;left:50%;transform:translateX(-50%);max-width:90%;font-weight:600}#msg:not(.bad){background:#dcf7e8;border:1px solid #a6cbb9}
+@media(max-width:1080px){#work{grid-template-columns:312px minmax(0,1fr)}#specs{grid-column:1/-1;grid-template-columns:1fr 1fr}#specs h2,#specs #provenance{grid-column:1/-1}}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}#specs{grid-template-columns:1fr}#queue{max-height:214px}#agent{flex-wrap:wrap;gap:6px}#agent span{flex:1 1 180px}#agent>b{font-size:13px}.bar29 h1{width:100%;font-size:20px}.bar29{gap:6px}.bar29 button,.bar29 .btn{padding:7px 9px}#stage{height:330px;padding:10px}.legend{gap:8px}main{width:94%}#msg{width:90%}}
+
+#copy29{padding:24px 0;width:min(85%,490px)}
+#film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px}
+#film button{border:2px solid transparent;min-height:30px;background:#efefea;padding:3px;overflow:hidden;border-radius:5px;height:clamp(52px,7vh,75px)}
+#film button[aria-pressed=true]{border-color:#0d5263;background:#e1f0ef}
+#film img{height:100%;width:100%;object-fit:contain;border-radius:0}
+#gallery{min-height:420px}
+#viewArt{aspect-ratio:var(--ratio);width:min(96%,calc(clamp(380px,100vh - 423px,580px)*var(--ratio)));max-width:none;height:auto;min-height:0}
+#copy29 h2{font-size:clamp(38px,3.65vw,62px);margin:8px 0}
+#copy29 .actions{margin-top:18px}
+#drop29{margin-top:18px;padding-top:14px}
+@media(max-width:700px){#gallery{min-height:235px;padding:16px 18px}#viewArt{width:min(98%,calc(264px * var(--ratio)))}#copy29{width:90%;padding:16px 0}#copy29 h2{font-size:32px}#film button{height:47px}#film{margin-top:10px}#copy29 .edition{letter-spacing:1px}}
+#stage,#markedStage{display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;height:clamp(254px,34vh,438px);min-height:0;background:#e5eae7 radial-gradient(#b1c4bb99 .65px,transparent .65px) 0 0/13px 13px;cursor:zoom-in;border:1px solid #dbe4df;border-radius:9px;padding:12px;overflow:hidden}
+#markedStage canvas,#stage canvas{max-width:100%;max-height:100%;box-shadow:0 3px 9px #12393024}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#pair>div{display:grid;min-width:0;gap:9px}
+#pair h3{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600}#pair h3 span{padding:1px 6px;color:#246556;border-radius:4px;font:600 12px/1.7 system-ui;background:#dfefe7}
+#pair small{font-size:12px;display:block}
+#pair button:not(#stage,#markedStage){min-height:39px;padding:7px 5px}
+#info{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:11px 14px;background:#f2f6f3;border-radius:10px;flex-wrap:wrap}#info p{font-size:13px}
+#outName{font-size:12px;display:grid;gap:4px}#outName div{background:#fafbf9;padding:5px 8px;border-left:3px solid #458471;overflow-wrap:anywhere}
+#editionPick{width:auto;margin:0;min-height:38px;padding:7px 9px;font-size:13px}
+#center{min-width:0;grid-template-columns:minmax(0,1fr)}#work{grid-template-columns:minmax(284px,.85fr) minmax(415px,1.7fr) minmax(265px,.83fr)}
+#large canvas{width:auto;max-width:100%;max-height:calc(94vh - 117px)}
+#agent span{overflow-wrap:anywhere}
+#approveAll{font-size:13px;min-height:34px}
+#intro{display:grid}#intro[hidden]{display:none}
+@media(max-width:1080px){#work{grid-template-columns:285px minmax(0,1fr)}}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}#center{grid-row:1}#stage,#markedStage{height:clamp(185px,50vw,290px);padding:6px}#pair{gap:8px}#pair h3{font-size:14px}#pair small{font-size:11px}#pair button{font-size:12px}#info b{font-size:15px}#center h2{font-size:16px}#center .row small{font-size:11px}#editionPick{min-height:36px;padding:5px 8px}}
+@media(max-width:600px){.bar29{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bar29 h1{grid-column:1/-1}.bar29 #zip{grid-column:1/-1}.bar29 #editionPick{width:100%;font-size:12px}#info{gap:6px}#info b{font-size:14px}#info p{font-size:12px}#info>div:last-child{display:flex;gap:8px;align-items:baseline}}
+</style>
+<div class=stack>
+<div class=bar29><h1>批量出印刷文件</h1><button id=example>试用 10 张示例</button><button id=allFiles>下载十稿与尺寸表</button><button id=template>下载尺寸表</button>
+<label class=btn>多选尺寸表<input hidden id=spec type=file multiple accept=".csv,.xlsx"></label>
+<label class="btn primary">＋ 批量导入<input hidden id=images type=file accept="image/png,image/jpeg,image/webp,application/pdf,.pdf,.csv,.xlsx,.zip" multiple></label>
+<select id=editionPick aria-label="批量导出版本"><option value=both>两版一起导出</option><option value=clean>只导纯打印稿</option><option value=marked>只导标识稿</option></select><button class=primary id=zip disabled>批量导出 PDF</button></div>
+<div id=agent><b>印前助手</b><span id=summary>可多选图片、单页 PDF 和 Excel / CSV 尺寸表。按编号匹配，分版打包。</span><button id=rerun disabled>重新预检</button></div>
+<section id=intro aria-label="设计稿展示与导入">
+<div id=gallery><button id=viewArt type=button aria-label="放大查看《鹤归江城》成品"><img id=art alt="白鹤飞过朱日与黄鹤楼，长江大桥下有一艘渡船"></button></div>
+<div id=copy29>
+<div id=edition class=edition>武汉城市艺术卡　/　HN-10</div>
+<h2 id=artTitle>鹤归江城</h2>
+<p id=artSize class=art-spec>A6　105 × 148 mm　·　书纸　·　300 ppi</p>
+<p class=art-spec>出血 3 mm　·　AI 辅助插画</p><div id=film aria-label="切换设计稿"></div>
+<div class=actions><button id=featureLoad>导入这张设计稿 <span aria-hidden=true>→</span></button><button id=downloadArt>下载原稿与尺寸表</button></div>
+<label id=drop29 for=images><b>也可以拖入自己的设计稿和尺寸表</b><span>可同时选择多份设计稿和尺寸表，或导入原稿 ZIP。<br>按编号匹配，每批最多 30 件，例如 HN-10.jpg。</span></label>
+</div>
+</section>
+<dialog id=artDialog aria-label="鹤归江城设计原稿，点击关闭"><img id=fullArt alt="鹤归江城原稿"></dialog>
+
+<div id=work hidden>
+<section class=stack id=left><div class="row between"><h2>设计队列</h2><small id=count></small></div>
+<div id=statusTabs></div>
+<div class=row><input type=search id=query placeholder="搜编号或材质" aria-label="搜索队列"><select id=family aria-label="物料分类"><option>全部类别</option><option>纸品印刷</option><option>贴纸磁贴</option><option>展板喷绘</option><option>其他物料</option></select></div>
+<div id=missing hidden></div>
+<div id=queue></div>
+<div class="row between"><button id=table class=smallbtn>导出规格</button><button class=smallbtn id=remove>移出当前稿</button><button class=smallbtn id=reset>新批次</button></div>
+</section>
+<section class=stack id=center>
+<div class="row between"><h2>整页预览</h2><small>点击任一画面放大查看</small></div>
+<div id=info></div>
+<div id=pair>
+<div><h3 id=production><span>01</span>纯打印稿</h3><button type=button id=stage aria-label="放大纯打印稿"></button><small>仅画面，四边留出血</small><button class=primary id=pdf>下载纯打印稿</button></div>
+<div><h3 id=marked><span>02</span>标识稿</h3><button type=button id=markedStage aria-label="放大标识稿"></button><small>顶部规格条，版外裁切线</small><button id=proofPDF>下载标识稿</button></div>
+</div>
+<div id=check></div>
+<div class="row between"><b>导出文件名</b><button id=featureFiles hidden>下载原稿与尺寸表</button></div>
+<div id=outName></div>
+</section>
+<section class=stack id=specs><div class="row between"><h2>物料规格</h2><button class=smallbtn id=approve>确认规格</button></div>
+<div id=provenance></div><button id=approveAll hidden>批量确认待核对规格</button>
+<label id=assignRow hidden>匹配表内编号<select id=assign></select></label>
+<label>物料编号<input id=code maxlength=40></label><label>物料类型<select id=type></select></label>
+<div class=split><label>净宽 mm<input id=w type=number min=10 step=0.1></label><label>净高 mm<input id=h type=number min=10 step=0.1></label></div>
+<div class=split><label>出血 mm<input id=b type=number min=1 max=15 step=0.5></label><label>输出 ppi<select id=dpi><option>300</option><option>150</option><option>100</option></select></label></div>
+<label>材质与克重<input id=mat list=stock maxlength=36></label><datalist id=stock></datalist>
+<label>出血处理<select id=mode><option value=auto>自动判断原稿边界</option><option value=extend>保留净稿，镜像补边</option><option value=cover>居中满版裁切</option></select></label>
+<details><summary>查看识别依据</summary><div id=source></div></details></section></div>
+<details id=library><summary>物料与印前参数参考表</summary><div class=stack><div id=presetRows></div>
+<small>本地可调建议值。客户尺寸表优先。没有文字依据时，画面比例无法唯一确定实物材质与尺寸。请在生产前与承印方确认。</small></div></details>
+<small>设计稿仅在项目内部处理，JPG、PNG、WebP 和表格可离线导入。单页 PDF 和 OCR 需使用本机工作台。输出 RGB，画布上限 2600 万像素。请保留原始文件与版权标识。</small>
+</div>
+<dialog id=large><div class="row between"><b id=largeName></b><button onclick="$('large').close()">关闭预览</button></div><div id=zoomSheet></div></dialog>
